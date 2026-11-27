@@ -1,6 +1,6 @@
 # SŌMA Home Studio website
 
-Static site for somahomestudio.com: one page, no build step.
+Static site for somahomestudio.com.au: one page, no build step.
 
 - `index.html`: the page. Treatments and prices are in the `MENU` list near the bottom.
 - `soma-logo.png`, `apple-touch-icon.png`: logo files.
