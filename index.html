@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SŌMA Home Studio</title>
+<meta name="description" content="SŌMA Home Studio — waxing and massage in a calm, private home studio in Charlemont, Geelong.">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, unhurried — a quiet room, not a sales pitch
+   IDEA: the studio's printed treatment card — brown board, cream lettering
+   PICTURE: the SŌMA mark under a soft arched doorway of light
+   COLOUR and TYPE: SŌMA brown #8B6652, cream #FCE8D8, espresso #3A2A21; Cormorant Garamond + Jost
+   LAYOUT: full-bleed brown hero, cream menu card, espresso visit band */
+:root{color-scheme:light dark;
+  --brown:#8B6652;--cream:#FCE8D8;--esp:#3A2A21;--sand:#E9D3C1;
+  --bg:light-dark(#FBF4EE,#211812);--card:light-dark(#FFFFFF,#2C211A);
+  --ink:light-dark(#3A2A21,#F3E3D6);--soft:light-dark(#6E5546,#C9B2A2);
+  --line:light-dark(#E6D5C7,#45352B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,48px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font:400 16px Jost,sans-serif;text-decoration:none;border:1px solid currentColor;transition:background .2s,color .2s}
+.btn.solid{background:var(--cream);color:var(--esp);border-color:var(--cream)}
+.btn.solid:hover{background:#fff}
+.btn.ghost{color:var(--cream)}.btn.ghost:hover{background:rgba(252,232,216,.12)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--brown);color:var(--cream);border-bottom:1px solid rgba(252,232,216,.18)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,18px);max-width:none}
+nav img{height:34px;width:auto;display:block}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.9}nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{background:var(--brown);color:var(--cream);padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(56px,8vw,112px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.arch{position:relative;width:min(560px,92vw);aspect-ratio:1/1.02;display:grid;place-items:center}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.arch img{position:relative;width:78%;height:auto;filter:drop-shadow(0 2px 10px rgba(58,42,33,.25))}
+.hero p.lead{font:400 clamp(22px,3vw,28px)/1.35 "Cormorant Garamond",Georgia,serif;font-style:italic;margin:clamp(18px,3vw,28px) auto 26px;max-width:30ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media (prefers-reduced-motion:no-preference){
+  .glow{animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.62}}}
+
+/* treatments */
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:36px}
+.menu-head p{color:var(--soft);margin:0}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.card h3{margin-bottom:6px}
+.card>p{color:var(--soft);font-size:16px}
+.card ul{list-style:none;margin:16px 0 0;padding:0}
+.card li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.card li span{font-weight:400}
+.card li small{grid-column:1;color:var(--soft);font-size:14px}
+.card li b{grid-row:1;grid-column:2;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.swatch{aspect-ratio:4/5;border-radius:220px 220px 22px 22px;background:var(--brown);display:grid;place-items:center;overflow:hidden;position:relative}
+.swatch img{width:62%;height:auto}
+.swatch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(252,232,216,.35);border-radius:206px 206px 12px 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.steps div{border-top:1px solid var(--line);padding-top:14px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{font-size:15px;color:var(--soft);margin:0}
+
+/* visit */
+.visit{background:var(--esp);color:var(--cream)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.visit dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px}
+.visit dt{opacity:.7;font-size:15px}.visit dd{margin:0}
+.visit .email{font-size:clamp(20px,2.6vw,24px);font-family:"Cormorant Garamond",serif;overflow-wrap:anywhere}
+footer{background:var(--esp);color:rgba(252,232,216,.65);font-size:14px;padding:22px max(5vw,18px);border-top:1px solid rgba(252,232,216,.12);text-align:center}
+
+@media(max-width:820px){
+  .menu,.about .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .swatch{max-width:360px;width:100%;margin:0 auto}
+  nav ul{display:none}}
+@media(max-width:600px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  body{font-size:16px}
+  .visit dl{grid-template-columns:minmax(0,1fr)}.visit dt{margin-bottom:-10px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="SŌMA Home Studio home"><img src="soma-logo.png" alt="SŌMA Home Studio"></a>
+    <ul>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#about">The studio</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn solid" href="#visit">Book</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="arch" aria-hidden="false">
+      <svg viewBox="0 0 560 572" aria-hidden="true">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="42%" r="60%">
+            <stop offset="0" stop-color="#FCE8D8" stop-opacity=".22"/>
+            <stop offset=".6" stop-color="#FCE8D8" stop-opacity=".06"/>
+            <stop offset="1" stop-color="#FCE8D8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path class="glow" d="M60 572V280a220 220 0 0 1 440 0v292Z" fill="url(#g)"/>
+        <path d="M60 572V280a220 220 0 0 1 440 0v292" fill="none" stroke="#FCE8D8" stroke-opacity=".38" stroke-width="1.2"/>
+        <path d="M84 572V282a196 196 0 0 1 392 0v290" fill="none" stroke="#FCE8D8" stroke-opacity=".16" stroke-width="1"/>
+      </svg>
+      <img src="soma-logo.png" alt="SŌMA Home Studio" width="908" height="446">
+    </div>
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">SŌMA Home Studio — waxing and massage in Charlemont, Geelong</h1>
+    <p class="lead">Waxing and massage in a calm, private home studio in Charlemont, Geelong.</p>
+    <div class="cta">
+      <a class="btn solid" href="#visit">Book an appointment</a>
+      <a class="btn ghost" href="#treatments">See treatments</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="treatments">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>Treatments</h2>
+      <p>One client at a time, never rushed.</p>
+    </div>
+    <div class="menu" id="menu"></div>
+    <p class="note">Sample menu: treatments, times and prices to be confirmed by SŌMA.</p>
+  </div>
+</section>
+
+<section class="band about" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="swatch"><img src="soma-logo.png" alt="" aria-hidden="true"></div>
+    <div>
+      <h2>A quiet room, just for you</h2>
+      <p style="margin-top:18px">SŌMA is a small home studio run by Rowie. No busy waiting room and no back-to-back rush — just a warm, private space, unhurried care and treatments done properly.</p>
+      <p>Whether it's a regular wax or an hour to switch off, you'll leave feeling looked after.</p>
+      <div class="steps">
+        <div><h3>Book</h3><p>Choose your treatment and a time that suits.</p></div>
+        <div><h3>Arrive</h3><p>The studio address comes with your booking confirmation.</p></div>
+        <div><h3>Relax</h3><p>Settle in. Everything is ready when you are.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Book a visit</h2>
+      <p style="margin-top:18px;opacity:.85">Send through the treatment you'd like and a few times that work, and Rowie will confirm your appointment.</p>
+      <p><a class="btn solid" href="mailto:hellosomahomestudio@gmail.com?subject=Booking%20enquiry">Email to book</a></p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd class="email">hellosomahomestudio@gmail.com</dd>
+      <dt>Studio</dt><dd>Charlemont, Geelong VIC<br><span style="opacity:.7">Full address sent when you book</span></dd>
+      <dt>Hours</dt><dd>By appointment</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr">2026</span> SŌMA Home Studio · Charlemont, Geelong</footer>
+
+<script>
+{
+  // Edit treatments and prices here. price: "" shows "Price on enquiry".
+  const MENU = [
+    {title:"Waxing", blurb:"Gentle, thorough waxing with care for sensitive skin.", items:[
+      {name:"Brow shape", time:"15 min", price:""},
+      {name:"Lip or chin", time:"10 min", price:""},
+      {name:"Underarm", time:"15 min", price:""},
+      {name:"Half leg", time:"30 min", price:""},
+      {name:"Full leg", time:"45 min", price:""},
+      {name:"Bikini line", time:"20 min", price:""},
+      {name:"Brazilian", time:"30 min", price:""}
+    ]},
+    {title:"Massage", blurb:"Slow, restorative massage to help you properly switch off.", items:[
+      {name:"Relaxation massage", time:"30 min", price:""},
+      {name:"Relaxation massage", time:"60 min", price:""},
+      {name:"Back, neck and shoulders", time:"30 min", price:""},
+      {name:"Wax and massage pairing", time:"75 min", price:""}
+    ]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("menu").innerHTML = MENU.map(g => `
+    <article class="card">
+      <h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p>
+      <ul>${g.items.map(i => `<li><span>${esc(i.name)}</span><b>${i.price ? "$" + esc(i.price) : "Price on enquiry"}</b><small>${esc(i.time)}</small></li>`).join("")}</ul>
+    </article>`).join("");
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
